@@ -1,0 +1,433 @@
+.shell[hidden], .sign-in[hidden], .sign-in-loading[hidden], #toggle-password svg[hidden] {
+  display: none;
+}
+
+.sign-in {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  grid-template-columns: minmax(25rem, 5fr) minmax(0, 6fr);
+  background: #faf9f6;
+}
+
+.sign-in-panel {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  padding: 2.5rem clamp(2.5rem, 6vw, 6.5rem);
+}
+
+.sign-in-brand {
+  display: inline-flex;
+  align-items: center;
+  width: max-content;
+  padding: .7rem .85rem;
+  background: var(--dark);
+  border-radius: .4rem;
+}
+
+.sign-in-brand img {
+  width: 8.5rem;
+  height: auto;
+}
+
+.sign-in-content {
+  width: 100%;
+  max-width: 25rem;
+  align-self: center;
+  justify-self: center;
+  padding: 2rem 0;
+}
+
+.sign-in-content h1 {
+  font-size: clamp(3.65rem, 6vw, 5.1rem);
+  line-height: .93;
+}
+
+.sign-in-intro {
+  margin: .625rem 0 2rem;
+  color: var(--muted);
+}
+
+#sign-in-form, .sign-in-field {
+  display: grid;
+}
+
+#sign-in-form {
+  gap: 1rem;
+}
+
+.sign-in-field {
+  gap: .4rem;
+  font-size: .94rem;
+}
+
+.sign-in-field label {
+  font-weight: 700;
+}
+
+.sign-in-field input {
+  width: 100%;
+  min-height: 3.1rem;
+  padding-inline: .85rem;
+  border-color: #bfbab3;
+  border-radius: .55rem;
+  font-size: 1rem;
+}
+
+.sign-in-field input[aria-invalid] {
+  border-color: var(--red);
+}
+
+.password-field {
+  position: relative;
+}
+
+.password-field input {
+  padding-inline-end: 3.3rem;
+}
+
+#toggle-password {
+  position: absolute;
+  inset: .2rem .2rem .2rem auto;
+  display: grid;
+  place-items: center;
+  width: 2.8rem;
+  color: var(--muted);
+  background: transparent;
+  border: 0;
+  border-radius: .4rem;
+}
+
+#toggle-password:hover {
+  color: var(--ink);
+  background: #f2f0eb;
+}
+
+.sign-in-error {
+  color: #a41f1d;
+  font-size: .9rem;
+}
+
+.sign-in-submit {
+  width: 100%;
+  min-height: 3.15rem;
+  margin-top: .25rem;
+  font-size: 1rem;
+}
+
+.sign-in-hint {
+  text-align: center;
+  color: var(--muted);
+  font-size: .875rem;
+}
+
+.sign-in-photo {
+  position: relative;
+  z-index: 0;
+  display: grid;
+  align-items: end;
+  isolation: isolate;
+  min-width: 0;
+  background: #25201d;
+  color: white;
+}
+
+.sign-in-photo img, .sign-in-photo::after {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+}
+
+.sign-in-photo img {
+  object-fit: cover;
+  object-position: center;
+}
+
+.sign-in-photo::after {
+  content: '';
+  background: linear-gradient(180deg, transparent 38%, #0b0e0e18 56%, #0b0e0ef2 100%);
+}
+
+.sign-in-location {
+  display: grid;
+  gap: .55rem;
+  margin: 0 clamp(1.5rem, 4vw, 4rem) clamp(1.5rem, 4vw, 4rem);
+  padding-left: 1rem;
+  border-left: 3px solid #f05c50;
+}
+
+.sign-in-location span {
+  font-size: .875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+}
+
+.sign-in-location strong {
+  font-family: Teko, 'Arial Narrow', sans-serif;
+  font-size: clamp(2.25rem, 4vw, 4rem);
+  font-weight: 500;
+  line-height: .9;
+  text-transform: uppercase;
+}
+
+#sign-out {
+  min-height: 2.5rem;
+}
+
+.sign-in-loading {
+  --intro-time: 1.35s;
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: .9rem;
+  padding: 1.25rem;
+  background: radial-gradient(ellipse at 50% 44%, #3a2421, #0b0e0e 62%);
+  color: #fff4e5;
+  text-align: center;
+}
+
+.loading-wordmark {
+  width: 7.5rem;
+  height: auto;
+}
+
+.loading-icons {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 8rem;
+  aspect-ratio: 1;
+  border: 1px solid #ffc4ad3b;
+  border-radius: 50%;
+  background: radial-gradient(circle at 58% 42%, #b648342e, #20161563 66%);
+  box-shadow: inset 0 0 0 .46rem #f68a6420, 0 .8rem 2.4rem #0005;
+}
+
+.loading-icons::before {
+  position: absolute;
+  inset: -.23rem;
+  border: 1px solid transparent;
+  border-top-color: #ec7866;
+  border-right-color: #ec78664f;
+  border-radius: 50%;
+  content: '';
+  animation: loading-orbit var(--intro-time) cubic-bezier(.23, .68, .38, 1) both;
+}
+
+.loading-icon {
+  grid-area: 1 / 1;
+  width: 5rem;
+  height: 5rem;
+  filter: drop-shadow(0 .16rem .35rem #f4785555);
+}
+
+.loading-sake {
+  color: #ffdbb8;
+  animation: loading-sake var(--intro-time) ease-out both;
+}
+
+.loading-carafe {
+  transform-origin: 36px 42px;
+  animation: loading-tilt var(--intro-time) ease-out both;
+}
+
+.loading-stream {
+  stroke: #f4a574;
+  stroke-dasharray: 1;
+  animation: loading-stream var(--intro-time) ease-out both;
+}
+
+.loading-ramen {
+  color: #fff0d6;
+  animation: loading-ramen var(--intro-time) ease-out both;
+}
+
+.loading-steam {
+  stroke: #f4a574;
+  animation: loading-steam var(--intro-time) ease-out both;
+}
+
+.loading-chopsticks {
+  stroke: #ffc994;
+  animation: loading-chopsticks var(--intro-time) ease-out both;
+}
+
+.loading-noodle-toss path, .loading-noodle-splash, .loading-noodle-settle {
+  color: #ffa96f;
+  stroke: currentColor;
+  transform-origin: 48px 56px;
+}
+
+.loading-noodle-toss path {
+  --toss-side: 0px;
+  --toss-angle: -4deg;
+  animation: loading-noodle-toss var(--intro-time) linear both;
+}
+
+.loading-noodle-toss path:first-child { --toss-side: -7px; --toss-angle: -15deg; }
+.loading-noodle-toss path:last-child { --toss-side: 7px; --toss-angle: 15deg; }
+
+.loading-noodle-splash {
+  stroke: none;
+  animation: loading-noodle-splash var(--intro-time) ease-out both;
+}
+
+.loading-noodle-settle {
+  stroke-width: 2;
+  animation: loading-noodle-settle var(--intro-time) ease-out both;
+}
+
+#sign-in-status {
+  font-family: Teko, 'Arial Narrow', sans-serif;
+  font-size: clamp(1.65rem, 5vw, 2rem);
+  font-weight: 500;
+  line-height: 1;
+  text-transform: uppercase;
+  letter-spacing: .045em;
+}
+
+.loading-progress {
+  width: 6rem;
+  height: .18rem;
+  overflow: hidden;
+  border-radius: 1rem;
+  background: #fff2e129;
+}
+
+.loading-progress span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #ca473d, #ffb385);
+  transform-origin: left;
+  animation: loading-progress var(--intro-time) linear both;
+}
+
+@keyframes loading-orbit {
+  from { transform: rotate(-60deg); }
+  to { transform: rotate(260deg); }
+}
+
+@keyframes loading-sake {
+  0% { opacity: .75; transform: translateY(.3rem) scale(.91); }
+  12%, 36% { opacity: 1; transform: translateY(0) scale(1); }
+  46%, 100% { opacity: 0; transform: translateY(-.35rem) scale(.9); }
+}
+
+@keyframes loading-tilt {
+  0%, 5% { transform: rotate(-5deg); }
+  19%, 100% { transform: rotate(63deg); }
+}
+
+@keyframes loading-stream {
+  0%, 16% { stroke-dashoffset: 1; opacity: 0; }
+  26%, 38% { stroke-dashoffset: 0; opacity: 1; }
+  46%, 100% { stroke-dashoffset: -.4; opacity: 0; }
+}
+
+@keyframes loading-ramen {
+  0%, 46% { opacity: 0; transform: translateY(.45rem) scale(.88); }
+  61%, 100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes loading-steam {
+  0%, 57% { opacity: 0; transform: translateY(6px); }
+  76% { opacity: 1; }
+  100% { opacity: .52; transform: translateY(-5px); }
+}
+
+@keyframes loading-chopsticks {
+  0%, 49% { transform: translateY(5px); }
+  78%, 100% { transform: translateY(-3px); }
+}
+
+@keyframes loading-noodle-toss {
+  0%, 65% { opacity: 0; transform: translateY(8px) scale(.65); }
+  72% { opacity: 1; transform: translateY(-7px) scale(.92); }
+  81% { opacity: 1; transform: translate(var(--toss-side), -18px) rotate(var(--toss-angle)); }
+  88% { opacity: .92; transform: translate(var(--toss-side), -12px) rotate(var(--toss-angle)); }
+  96%, 100% { opacity: 0; transform: translateY(9px) scale(.68); }
+}
+
+@keyframes loading-noodle-splash {
+  0%, 74% { opacity: 0; transform: translateY(7px) scale(.75); }
+  81% { opacity: .92; }
+  94%, 100% { opacity: 0; transform: translateY(-8px) scale(1.2); }
+}
+
+@keyframes loading-noodle-settle {
+  0%, 90% { opacity: 0; transform: translateY(-3px); }
+  98%, 100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes loading-progress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+.dashboard-arriving #screen {
+  animation: dashboard-arrive .2s cubic-bezier(.2, .7, .25, 1) both;
+}
+
+@keyframes dashboard-arrive {
+  from { opacity: .62; transform: translateY(.3rem); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sign-in-loading *, .sign-in-loading *::before, .dashboard-arriving #screen {
+    animation: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .sign-in {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: 1fr auto;
+  }
+
+  .sign-in-panel {
+    padding: 1.35rem clamp(1.25rem, 5vw, 2.75rem);
+  }
+
+  .sign-in-content {
+    padding: 2rem 0 1.5rem;
+  }
+
+  .sign-in-photo {
+    min-height: 12rem;
+  }
+
+  .sign-in-photo img {
+    object-position: 50% 46%;
+  }
+
+  .sign-in-location {
+    margin: 0 1.25rem 1.25rem;
+  }
+
+  .topbar-actions {
+    gap: .4rem;
+    flex-wrap: wrap;
+  }
+
+  #sign-out {
+    padding-inline: .55rem;
+  }
+}
+
+@media (max-width: 460px) {
+  .topbar .breadcrumb {
+    display: none;
+  }
+
+}
+
+@media (max-height: 460px) {
+  .sign-in-loading { gap: .55rem; }
+}

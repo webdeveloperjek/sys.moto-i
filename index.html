@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0e0e">
+  <title>Sign in · moto-i Operations</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="login.css">
+  <script src="app.js" defer></script>
+  <script src="exports.js" defer></script>
+  <script src="management.js" defer></script>
+  <script src="notifications.js" defer></script>
+  <script src="login.js" defer></script>
+</head>
+<body>
+  <main id="sign-in" class="sign-in" aria-labelledby="sign-in-title">
+    <div class="sign-in-panel">
+      <div class="sign-in-brand"><img src="assets/moto-i-logo.png" alt="moto-i" width="144" height="36"></div>
+      <div class="sign-in-content">
+        <h1 id="sign-in-title" tabindex="-1">Staff sign in</h1>
+        <p class="sign-in-intro">Access the moto-i operations dashboard.</p>
+        <form id="sign-in-form" method="post" autocomplete="off">
+          <div class="sign-in-field">
+            <label for="demo-username">Username</label>
+            <input id="demo-username" name="username" value="admin" required spellcheck="false" autocapitalize="none" aria-describedby="sign-in-hint">
+          </div>
+          <div class="sign-in-field">
+            <label for="demo-password">Password</label>
+            <div class="password-field">
+              <input id="demo-password" name="password" type="password" value="admin" required aria-describedby="sign-in-hint">
+              <button id="toggle-password" type="button" aria-label="Show password" title="Show password" aria-controls="demo-password">
+                <svg class="eye-open" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12s3.3-6 9.5-6 9.5 6 9.5 6-3.3 6-9.5 6-9.5-6-9.5-6Z"/><circle cx="12" cy="12" r="2.5"/></svg>
+                <svg class="eye-closed" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden><path d="m4 4 16 16M10 6.2a10 10 0 0 1 2-.2c6.2 0 9.5 6 9.5 6a15 15 0 0 1-2.3 2.8M6.6 7.6A15 15 0 0 0 2.5 12s3.3 6 9.5 6a10 10 0 0 0 4.4-1"/></svg>
+              </button>
+            </div>
+          </div>
+          <p id="sign-in-error" class="sign-in-error" role="alert" hidden>Use <strong>admin</strong> for both the demo username and password.</p>
+          <button class="primary sign-in-submit" type="submit">Sign in</button>
+          <p id="sign-in-hint" class="sign-in-hint">Demo credentials are prefilled.</p>
+        </form>
+      </div>
+    </div>
+    <div class="sign-in-photo">
+      <img src="assets/moto-i-ramen.jpg" alt="" fetchpriority="high">
+      <div class="sign-in-location"><span>moto-i · Minneapolis</span><strong>Izakaya &amp; sake brewery</strong></div>
+    </div>
+  </main>
+  <div id="sign-in-loading" class="sign-in-loading" hidden>
+    <img class="loading-wordmark" src="assets/moto-i-logo.png" alt="" width="144" height="36">
+    <div class="loading-icons" aria-hidden="true">
+      <svg class="loading-icon loading-sake" viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+        <g class="loading-carafe">
+          <path d="M29 17h14v13c0 5 3 8 8 12a20 20 0 0 1 7 15v7H14v-7a20 20 0 0 1 7-15c5-4 8-7 8-12Z" fill="#c2574725"/>
+          <path d="M26 17h20M24 49h24"/>
+        </g>
+        <path class="loading-stream" d="M60 31q9 9 9 30" pathLength="1"/>
+        <path d="M57 63h26l-3 12a5 5 0 0 1-5 4H65a5 5 0 0 1-5-4Z" fill="#c2574748"/>
+      </svg>
+      <svg class="loading-icon loading-ramen" viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M15 54h66a34 34 0 0 1-66 0Z" fill="#c2574748"/>
+        <path d="M36 82h24M23 64h50"/>
+        <path class="loading-steam" d="M26 45c-8-8 7-10 1-18m11 17c-7-6 6-8 2-15"/>
+        <g class="loading-chopsticks">
+          <path d="m44 39 32-23M48 42l33-15M49 42c-4 5 3 7-1 12m8-15c-3 5 3 8 0 15"/>
+        </g>
+        <g class="loading-noodle-toss">
+          <path d="M35 58c-6-4-6-12 0-13 5-1 5 7 10 7"/>
+          <path d="M43 58c8-3-1-13 6-16 7-4 12 7 7 12"/>
+          <path d="M53 58c5-7 10-13 15-8 3 3 0 7-4 8"/>
+        </g>
+        <g class="loading-noodle-splash" fill="currentColor" stroke="none">
+          <circle cx="29" cy="43" r="1.6"/><circle cx="68" cy="36" r="1.5"/><circle cx="74" cy="45" r="1.3"/>
+        </g>
+        <path class="loading-noodle-settle" d="M36 60q5-5 10 0t10 0q3-3 6-1"/>
+      </svg>
+    </div>
+    <p id="sign-in-status" role="status" tabindex="-1">Opening the dashboard</p>
+    <div class="loading-progress" aria-hidden="true"><span></span></div>
+  </div>
+  <div class="shell" hidden>
+    <a class="skip" href="#main">Skip to content</a>
+    <aside class="sidebar">
+      <a class="brand" href="#overview" aria-label="moto-i Operations home"><img src="assets/moto-i-logo.png" alt="moto-i" width="144" height="36"><span>OPERATIONS</span></a>
+      <nav id="navigation" aria-label="Operations"></nav>
+      <div class="site"><strong>Minneapolis</strong><span>Kitchen · Bar · Brewery</span></div>
+    </aside>
+    <main id="main" tabindex="-1">
+      <div class="topbar"><span class="breadcrumb">Operations <span aria-hidden="true">/</span> <strong id="current-page">Overview</strong></span><div class="topbar-actions"><label class="actor-control"><span>Demo user</span><select id="actor" aria-label="Demo user"></select></label><a id="alerts-link" class="alerts-link" href="#alerts">Alerts <span id="alerts-count"></span></a><button id="sign-out" type="button" class="secondary">Sign out</button></div></div>
+      <div class="content" id="screen"></div>
+      <div id="notification-stack" class="toast-stack" aria-label="Notifications" role="region"></div>
+      <p id="notification-status" class="toast-announcement" role="status" aria-atomic="true"></p>
+    </main>
+  </div>
+  <dialog id="editor" aria-labelledby="editor-title">
+    <form id="editor-form">
+      <h2 id="editor-title"></h2>
+      <div id="editor-fields"></div>
+      <p id="editor-error" class="editor-error" role="alert" hidden></p>
+      <div class="dialog-actions"><button class="secondary" id="cancel" type="button">Cancel</button><button class="primary" id="editor-submit" type="submit">Save</button></div>
+    </form>
+  </dialog>
+</body>
+</html>
