@@ -6,6 +6,10 @@ Select **Sign in** with the prefilled `admin` username and `admin` password. The
 
 Saves, edits, deletions, and exports show a dismissible notification in the top-right corner. Forms offer dropdowns for units, locations, and other reusable values. Where a list supports **Add new**, the value is available for future records once saved.
 
+Managers and administrators can choose **Add new stock item…** from item dropdowns for stock counts, waste, kitchen movements, purchasing, prep, and brewery. The system saves the item to Inventory, selects it, and returns to the current form with its original entries intact.
+
+Administrators assign departments under **Users & access** and on each stock item. Shared items use one stock balance. Staff and managers see assigned stock, movements, alerts, forecasts, audit records, and exports. Administrators see all departments. Hover or focus the alert bell for a preview, or open the full Alerts page. The bell briefly wobbles for new alerts when motion is enabled.
+
 The staff interface uses the public moto-i wordmark, black and red palette, and Teko and Lato typography. The sign-in screen uses a ramen photo from the restaurant's gallery. The imagery and typefaces are bundled for offline review. [moto-i website](https://moto-i.com/)
 
 If PHP is installed and you want to serve it locally, run `php -S 127.0.0.1:8000` from this folder and visit `http://127.0.0.1:8000/`.
@@ -32,14 +36,15 @@ The inventory locations, suppliers, staff roles, quantities, and events shown in
 | Purchasing | Add and edit an order, receive it in full or in parts, and remove it from the active list. | Supplier packs and prices, multi-item orders, approvals, and delivery discrepancies. |
 | Kitchen | Receive, issue, or return ingredients, see live stock, correct or reverse a movement, and record prep yields. | Assigned tasks, automatic recipe ingredient deductions, food-safety checks suited to kitchen procedures, and shift handoff. |
 | Products & recipes | Review menu items, serving formats, and sample components. | Ingredients, supplies, sale items, sub-recipes, scaled yields, modifiers, allergens, current costs, version history, and POS mappings. |
-| Brewery | Transfer finished sample sake to bar stock. | Batch inputs and output, production stages, usable yield, lot tracking, packaged and bulk units, service transfers, and adjustments. |
+| Brewery | Record stock in and out for sake and production supplies, and transfer finished sample sake to the bar. | Batch inputs and output, production stages, usable yield, lot tracking, packaged and bulk units, service transfers, and adjustments. |
+| Bar | Record alcohol and supplies in and out. Review stock received through a brewery batch transfer. | Register or sales integration, waste costs, and lot tracking where needed. |
 | Events & catering | Add a sample booking with a date, guest count, and service area. | Service format, menu and packaging requirements, stock commitments, deadlines, and prep assignments. |
 | Stock forecast | Compare base, busier, and quieter sample service, open a suggested order, and export the selected scenario. The prototype counts open deliveries expected by the sample service date. | Use real sales history and recipes. Include lead times, supplier pack sizes, planned events, stock buffers, manager overrides, and forecast accuracy. |
 | Reports | Filter the audit trail by user, area, and action. Export the filtered audit trail or current stock snapshot. | Date and location filters, sales and margins, waste cost, actual versus expected usage, purchase spend, stock value, and labor. |
 | Employees | Add, edit, and delete fictional roster and shift records. | Availability, scheduling, time-off, timesheets, and payroll export if the existing tools leave a gap. |
 | Users & access | Add, edit, deactivate, or delete demo users. Assign a role and test its available screens and controls with the demo user switcher. | Real sign-in, server-side role and location permissions, approvals, and auditable access changes. |
 
-Exports are available as native Excel workbooks (.xlsx), CSV, and JSON. Kitchen exports use the current ingredient and direction filters. Forecast exports include the scenario, service date, projected availability, and suggested quantities.
+Exports are available as native Excel workbooks (.xlsx), CSV, and JSON. Kitchen, Brewery, and Bar movement exports use the current item and direction filters. Forecast exports include the scenario, service date, projected availability, and suggested quantities. All exports follow the selected demo user's department scope.
 
 Deleting a kitchen movement reverses its stock effect and records who did it. Other deletions archive the active record and preserve posted stock history. Stock items can be deleted after the balance reaches zero and linked work is closed or removed. Counts use the existing unit so the movement history stays comparable.
 

@@ -90,13 +90,16 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible {
 .sidebar {
   background:var(--dark);
   color:#f5f5f2;
-  min-height:100vh;
+  height:100vh;
+  height:100dvh;
   display:flex;
   flex-direction:column;
   padding:1.5rem 1rem;
   position:sticky;
   top:0;
   align-self:start;
+  overflow-y:auto;
+  overscroll-behavior:contain;
 }
 
 .brand {
@@ -224,13 +227,60 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible {
   border-color:#dfb8b3;
 }
 
-.alerts-link span {
+#alerts-count {
   min-width:1.35rem;
   text-align:center;
   padding:.12rem .25rem;
   border-radius:1rem;
   color:#981d1a;
   background:#fde7e4;
+}
+
+.alert-menu {
+  position: relative;
+}
+
+.alert-bell {
+  display: inline-flex;
+  align-items: center;
+  transform-origin: 50% 18%;
+}
+
+.alert-preview {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  z-index: 9;
+  display: none;
+  width: min(21rem, calc(100vw - 2rem));
+  padding: .35rem;
+  background: #fffdf9;
+  border: 1px solid var(--line);
+  border-radius: .55rem;
+  box-shadow: 0 .75rem 1.8rem #20191524;
+}
+
+.alert-menu:not([data-closed]):hover .alert-preview,
+.alert-menu:not([data-closed]):focus-within .alert-preview {
+  display: block;
+}
+
+.alert-preview .list.alert-list li {
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: .55rem;
+  padding: .55rem .45rem;
+}
+
+.alert-preview > a {
+  display: flex;
+  margin: .35rem;
+}
+
+@media (max-width: 580px) {
+  .topbar-actions { position: relative; }
+  .alert-menu { position: static; }
+  .alert-preview { width: min(20rem, calc(100vw - 2rem)); }
+  .alert-preview .alert-icon { display: grid; }
 }
 
 .demo,.pill {
@@ -810,7 +860,8 @@ dialog::backdrop {
   }
   .sidebar {
     position:static;
-    min-height:auto;
+    height:auto;
+    overflow-y:visible;
     padding:.75rem 1rem;
   }
   .brand {
@@ -1029,6 +1080,44 @@ dialog::backdrop {
   margin: 0 0 .8rem;
   font-size: .9rem;
   font-weight: 700;
+}
+
+.editor-feedback {
+  margin: .65rem 0 0;
+  padding: .55rem .7rem;
+  border-radius: .35rem;
+  background: #f5f1ec;
+  color: var(--ink);
+  font-size: .875rem;
+  overflow-wrap: anywhere;
+}
+
+.department-choices {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .35rem .7rem;
+  margin: 0;
+  padding: .45rem .65rem .55rem;
+  border: 1px solid #b9b9b3;
+  border-radius: .45rem;
+}
+
+.department-choices legend {
+  padding-inline: .25rem;
+  font-size: .875rem;
+  font-weight: 700;
+}
+
+#editor-fields .department-choices label {
+  display: flex;
+  align-items: center;
+}
+
+#editor-fields .department-choices input {
+  width: 1rem;
+  min-height: 1rem;
+  margin: .15rem;
+  accent-color: var(--red);
 }
 
 .paste-columns {

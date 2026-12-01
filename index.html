@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="login.css">
   <script src="app.js" defer></script>
   <script src="exports.js" defer></script>
+  <script src="departments.js" defer></script>
   <script src="management.js" defer></script>
   <script src="notifications.js" defer></script>
   <script src="login.js" defer></script>
@@ -86,7 +87,7 @@
       <div class="site"><strong>Minneapolis</strong><span>Kitchen · Bar · Brewery</span></div>
     </aside>
     <main id="main" tabindex="-1">
-      <div class="topbar"><span class="breadcrumb">Operations <span aria-hidden="true">/</span> <strong id="current-page">Overview</strong></span><div class="topbar-actions"><label class="actor-control"><span>Demo user</span><select id="actor" aria-label="Demo user"></select></label><a id="alerts-link" class="alerts-link" href="#alerts">Alerts <span id="alerts-count"></span></a><button id="sign-out" type="button" class="secondary">Sign out</button></div></div>
+      <div class="topbar"><span class="breadcrumb">Operations <span aria-hidden="true">/</span> <strong id="current-page">Overview</strong></span><div class="topbar-actions"><label class="actor-control"><span>Demo user</span><select id="actor" aria-label="Demo user"></select></label><div id="alert-menu" class="alert-menu"><a id="alerts-link" class="alerts-link" href="#alerts"><span id="alert-bell" class="alert-bell" aria-hidden="true"></span>Alerts <span id="alerts-count"></span></a><div class="alert-preview" role="region" aria-label="Alert preview"><div id="alert-preview-items"></div><a class="secondary" href="#alerts">Open full alert list</a></div></div><button id="sign-out" type="button" class="secondary">Sign out</button></div></div>
       <div class="content" id="screen"></div>
       <div id="notification-stack" class="toast-stack" aria-label="Notifications" role="region"></div>
       <p id="notification-status" class="toast-announcement" role="status" aria-atomic="true"></p>
@@ -95,6 +96,7 @@
   <dialog id="editor" aria-labelledby="editor-title">
     <form id="editor-form">
       <h2 id="editor-title"></h2>
+      <p id="editor-feedback" class="editor-feedback" role="status" hidden></p>
       <div id="editor-fields"></div>
       <p id="editor-error" class="editor-error" role="alert" hidden></p>
       <div class="dialog-actions"><button class="secondary" id="cancel" type="button">Cancel</button><button class="primary" id="editor-submit" type="submit">Save</button></div>
